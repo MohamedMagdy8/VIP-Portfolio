@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Magdy | MEGO OS - Portfolio</title>
+    
+    <!-- Primary SEO Meta Tags -->
+    <meta name="title" content="Mohamed Magdy | MEGO OS - Developer Portfolio">
+    <meta name="description" content="Explore MEGO OS, the award-winning developer operating system portfolio of Mohamed Magdy. Full Stack Developer specializing in React, Next.js, and Data Analytics.">
+    <meta name="keywords" content="Mohamed Magdy, Portfolio, Full Stack Developer, Next.js Developer, React Developer, Data Analyst, Python, MEGO OS, Developer Operating System">
+    <meta name="author" content="Mohamed Magdy">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/MohamedMagdy8">
+    <meta property="og:title" content="Mohamed Magdy | MEGO OS - Developer Portfolio">
+    <meta property="og:description" content="Step into MEGO OS, an interactive, futuristic developer operating system showcasing the full-stack projects, ML models, and skill ecosystem of Mohamed Magdy.">
+    <meta property="og:image" content="Mo.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Mohamed Magdy | MEGO OS - Developer Portfolio">
+    <meta property="twitter:description" content="Step into MEGO OS, an interactive, futuristic developer operating system showcasing the full-stack projects, ML models, and skill ecosystem of Mohamed Magdy.">
+    <meta property="twitter:image" content="Mo.jpg">
+
+    <!-- Preconnect / Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Background Canvas for Particles -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Custom Futuristic Cursor -->
+    <div id="custom-cursor"></div>
+    <div id="custom-cursor-follower"></div>
+
+    <!-- Opening / Boot Screen -->
+    <div id="boot-screen" class="boot-screen">
+        <div class="boot-container">
+            <div class="boot-logo">
+                <span class="logo-m">M</span><span class="logo-ego">EGO</span>
+                <span class="logo-dot">.</span>
+            </div>
+            <div class="boot-loader">
+                <div class="boot-progress-bar"></div>
+            </div>
+            <div class="boot-console" id="boot-console">
+                <!-- Lines will be appended dynamically by JavaScript -->
+            </div>
+            <div class="boot-status" id="boot-status">Booting kernel...</div>
+        </div>
+    </div>
+
+    <!-- Main OS Desktop Environment -->
+    <div id="desktop" class="desktop-hidden">
+        
+        <!-- Top Menu Bar -->
+        <header id="top-bar" class="top-bar">
+            <div class="top-bar-left">
+                <button class="top-bar-btn active-icon" id="system-menu-trigger" aria-label="System Menu">
+                    <i class="fa-solid fa-microchip logo-icon"></i>
+                    <span class="system-title">MEGO</span>
+                </button>
+                <div class="top-bar-menus">
+                    <span class="menu-item-lbl">File</span>
+                    <span class="menu-item-lbl">Edit</span>
+                    <span class="menu-item-lbl">View</span>
+                    <span class="menu-item-lbl">Go</span>
+                    <span class="menu-item-lbl">Tools</span>
+                    <span class="menu-item-lbl">Help</span>
+                </div>
+            </div>
+            
+            <div class="top-bar-center" id="system-clock">
+                <!-- Time & Date populated by JS -->
+            </div>
+            
+            <div class="top-bar-right">
+                <button class="top-bar-btn" id="ctrl-k-trigger" title="Command Palette (Ctrl + K)" aria-label="Open Command Palette">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span class="shortcut-hint">Ctrl K</span>
+                </button>
+                <button class="top-bar-btn" id="theme-toggle" title="Switch Theme (Dark/Light)" aria-label="Switch Color Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="top-bar-btn" id="audio-toggle" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <div class="system-battery">
+                    <i class="fa-solid fa-battery-three-quarters"></i>
+                    <span>89%</span>
+                </div>
+                <div class="wifi-indicator">
+                    <i class="fa-solid fa-wifi"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- System Dropdown Menu -->
+        <div id="system-dropdown" class="system-dropdown hidden">
+            <div class="dropdown-header">
+                <span class="os-name">MEGO OS</span>
+                <span class="os-ver">v1.1.0-lts</span>
+            </div>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" onclick="openWindow('about')">
+                <i class="fa-solid fa-circle-info"></i> About This OS
+            </button>
+            <button class="dropdown-item" id="dropdown-ctrl-k">
+                <i class="fa-solid fa-terminal"></i> Command Palette
+            </button>
+            <button class="dropdown-item" id="dropdown-theme-toggle">
+                <i class="fa-solid fa-circle-half-stroke"></i> Toggle Theme
+            </button>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" onclick="rebootSystem()">
+                <i class="fa-solid fa-rotate-right"></i> Reboot System...
+            </button>
+        </div>
+
+        <!-- Main Workspace Area -->
+        <main id="desktop-workspace" class="desktop-workspace">
+            
+            <!-- Desktop Grid Icons -->
+            <div class="desktop-icons" role="navigation" aria-label="Desktop Applications">
+                <div class="desktop-icon" tabindex="0" onclick="openWindow('about')" role="button" aria-label="System Profile">
+                    <div class="icon-wrapper about-icon">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <span class="icon-label">Profile.sys</span>
+                </div>
+                
+                <div class="desktop-icon" tabindex="0" onclick="openWindow('skills')" role="button" aria-label="Skills Ecosystem">
+                    <div class="icon-wrapper skills-icon">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <span class="icon-label">Ecosystem.sh</span>
+                </div>
+                
+                <div class="desktop-icon" tabindex="0" onclick="openWindow('projects')" role="button" aria-label="Projects Explorer">
+                    <div class="icon-wrapper projects-icon">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <span class="icon-label">Projects.app</span>
+                </div>
+
+                <div class="desktop-icon" tabindex="0" onclick="openWindow('experience')" role="button" aria-label="Experience Timeline">
+                    <div class="icon-wrapper timeline-icon">
+                        <i class="fa-solid fa-timeline"></i>
+                    </div>
+                    <span class="icon-label">Career.log</span>
+                </div>
+
+                <div class="desktop-icon" tabindex="0" onclick="openWindow('github')" role="button" aria-label="GitHub Command Center">
+                    <div class="icon-wrapper github-icon">
+                        <i class="fa-brands fa-github-alt"></i>
+                    </div>
+                    <span class="icon-label">GitHub.cmd</span>
+                </div>
+
+                <div class="desktop-icon" tabindex="0" onclick="openWindow('why')" role="button" aria-label="Why Choose Mohamed">
+                    <div class="icon-wrapper why-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <span class="icon-label">Why_Me.info</span>
+                </div>
+
+                <div class="desktop-icon" tabindex="0" onclick="openWindow('contact')" role="button" aria-label="Communication Terminal">
+                    <div class="icon-wrapper contact-icon">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </div>
+                    <span class="icon-label">Connect.term</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Widgets (Right-aligned, Apple-inspired) -->
+            <section class="desktop-widgets" aria-label="System Dashboard Widgets">
+                
+                <!-- Hero Info Widget -->
+                <div class="widget hero-widget glass-card">
+                    <div class="hero-header">
+                        <div class="hero-photo-container">
+                            <img src="Mo.jpg" alt="Mohamed Magdy Portrait" class="hero-photo">
+                            <div class="photo-glow"></div>
+                        </div>
+                        <div class="hero-title-area">
+                            <h1 class="widget-headline">Building Digital Experiences That Matter</h1>
+                            <div class="typing-container">
+                                <span class="role-prefix">I am a </span>
+                                <span class="role-text" id="animated-role">Full Stack Developer</span>
+                                <span class="caret">_</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Dashboard Widget -->
+                <div class="widget stats-widget glass-card">
+                    <h2 class="widget-title"><i class="fa-solid fa-chart-line text-blue"></i> System Metrics</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-val counter" data-target="5">0</span><span class="metric-plus">+</span>
+                            <span class="metric-lbl">Projects Built</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-val counter" data-target="10">0</span><span class="metric-plus">+</span>
+                            <span class="metric-lbl">API Endpoints</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-val counter" data-target="10000">0</span><span class="metric-plus">+</span>
+                            <span class="metric-lbl">Records Analyzed</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-val highlight">2023-27</span>
+                            <span class="metric-lbl">Computer Science</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick GitHub Widget -->
+                <div class="widget github-widget glass-card">
+                    <div class="widget-header-row">
+                        <h2 class="widget-title"><i class="fa-brands fa-github text-purple"></i> Command Center</h2>
+                        <a href="https://github.com/MohamedMagdy8" target="_blank" rel="noopener noreferrer" class="widget-link">
+                            @MohamedMagdy8 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                    <div class="github-stats-compact">
+                        <div class="git-stat">
+                            <span class="git-num" id="git-repos-count">18</span>
+                            <span class="git-lbl">Repos</span>
+                        </div>
+                        <div class="git-stat">
+                            <span class="git-num" id="git-stars-count">24</span>
+                            <span class="git-lbl">Stars</span>
+                        </div>
+                        <div class="git-stat">
+                            <span class="git-num" id="git-commits-count">342</span>
+                            <span class="git-lbl">Commits</span>
+                        </div>
+                    </div>
+                    <!-- Mini Contribution Visual -->
+                    <div class="git-contributions-mini" id="git-mini-graph">
+                        <!-- Plotted by JS dynamically -->
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Window Container for drag/drop application windows -->
+        <div id="window-container" class="window-container">
+            
+            <!-- Window Template: System Profile (About) -->
+            <div id="win-about" class="app-window glass-window hidden" data-app="about" style="width: 780px; height: 500px; top: 12%; left: 20%;">
+                <div class="window-header">
+                    <div class="window-controls">
+                        <button class="win-btn close" onclick="closeWindow('about')" aria-label="Close Window"></button>
+                        <button class="win-btn minimize" onclick="minimizeWindow('about')" aria-label="Minimize Window"></button>
+                        <button class="win-btn maximize" onclick="maximizeWindow('about')" aria-label="Maximize Window"></button>
+                    </div>
+                    <div class="window-title-bar">
+                        <i class="fa-solid fa-user-gear"></i> Profile.sys - System Information
+                    </div>
+                    <div class="window-spacer"></div>
+                </div>
+                
+                <div class="window-body scrollable">
+                    <div class="about-grid">
+                        <div class="about-left">
+                            <img src="Mo.jpg" alt="Mohamed Magdy Profile" class="about-profile-img">
+                            <div class="system-status-indicator">
+                                <span class="status-pulse"></span>
+                                <span class="status-text">System Active / Available</span>
+                            </div>
+                            <div class="sys-info-box">
+                                <p><strong>OS Name:</strong> MEGO OS</p>
+                                <p><strong>Processor:</strong> Neural-Magdy Core i7</p>
+                                <p><strong>Memory:</strong> 16 GB WebRAM</p>
+                                <p><strong>Uptime:</strong> <span id="uptime-counter">00:00:00</span></p>
+                            </div>
+                        </div>
+                        
+                        <div class="about-right">
+                            <div class="terminal-intro">
+                                <span class="terminal-prompt">mego@mego-os:~$</span> <span class="typed-cmd">cat profile_details.md</span>
+                            </div>
+                            
+                            <h2 class="section-title text-gradient">Mohamed Magdy</h2>
+                            <p class="role-badge">Full Stack Developer</p>
+                            
+                            <div class="about-block">
+                                <h3 class="block-subtitle"><i class="fa-solid fa-rocket text-blue"></i> Mission</h3>
+                                <p class="block-text">
+                                    Building responsive, high-performance web applications, solving complex database & logical problems, and continuously learning and implementing modern tools in both web development and data engineering.
+                                </p>
+                            </div>
+                            
+                            <div class="about-block">
+                                <h3 class="block-subtitle"><i class="fa-solid fa-graduation-cap text-blue"></i> Education</h3>
+                                <p class="block-text">
+                                    <strong>Computer & Data Science Student</strong><br>
+                                    Class of 2023 – 2027<br>
+                                    Focusing on Software Engineering, Database Systems, Machine Learning algorithms, and Advanced Data Analysis.
+                                </p>
+                            </div>
+                            
+                            <div class="about-block">
+                                <h3 class="block-subtitle"><i class="fa-solid fa-code text-blue"></i> Core Philosophy</h3>
+                                <p class="block-text">
+                                    Write readable code, design premium user experiences, structure efficient APIs, and make database query execution lightning fast.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Window Template: Skills (Ecosystem) -->
+            <div id="win-skills" class="app-window glass-window hidden" data-app="skills" style="width: 740px; height: 500px; top: 15%; left: 24%;">
+                <div class="window-header">
+                    <div class="window-controls">
+                        <button class="win-btn close" onclick="closeWindow('skills')" aria-label="Close Window"></button>
+                        <button class="win-btn minimize" onclick="minimizeWindow('skills')" aria-label="Minimize Window"></button>
+                        <button class="win-btn maximize" onclick="maximizeWindow('skills')" aria-label="Maximize Window"></button>
+                    </div>
+                    <div class="window-title-bar">
+                        <i class="fa-solid fa-cubes"></i> Ecosystem.sh - Technology Stack
+                    </div>
+                    <div class="window-spacer"></div>
+                </div>
+                
+                <div class="window-body scrollable">
+                    <div class="skills-container">
+                        <div class="skills-intro-txt">
+                            <p>Interact with the categories below to inspect the tech ecosystem powering Mohamed's systems.</p>
+                        </div>
+                        
+                        <div class="skills-grid">
+                            
+                            <!-- Skill Category 1 -->
+                            <div class="skill-category glass-card">
+                                <div class="category-header">
+                                    <i class="fa-solid fa-laptop-code text-blue"></i>
+                                    <h3>Frontend</h3>
+                                </div>
+                                <div class="skill-items">
+                                    <div class="skill-tag" data-lvl="Advanced"><i class="fa-brands fa-react text-blue"></i> React.js</div>
+                                    <div class="skill-tag" data-lvl="Intermediate"><i class="fa-solid fa-n text-blue"></i> Next.js</div>
+                                    <div class="skill-tag" data-lvl="Advanced"><i class="fa-brands fa-js text-yellow"></i> JavaScript</div>
+                                    <div class="skill-tag" data-lvl="Expert"><i class="fa-brands fa-html5 text-orange"></i> HTML5</div>
+                                    <div class="skill-tag" data-lvl="Expert"><i class="fa-brands fa-css3-alt text-blue"></i> CSS3</div>
+                                    <div class="skill-tag" data-lvl="Advanced"><i class="fa-solid fa-wind text-teal"></i> Tailwind CSS</div>
+                                    <div class="skill-tag" data-lvl="Advanced"><i class="fa-brands fa-bootstrap text-purple"></i> Bootstrap</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Skill Category 2 -->
+                            <div class="skill-category glass-card">
+                                <div class="category-header">
+                                    <i class="fa-solid fa-server text-green"></i>
+                                    <h3>Backend & APIS</h3>
+                                </div>
+                                <div class="skill-items">
+                                    <div class="skill-tag" data-lvl="Advanced"><i class="fa-brands fa-node-js text-green"></i> Node.js</div>
+                                    <div class="skill-tag" data-lvl="Expert"><i class="fa-solid fa-network-wired text-green"></i> REST APIs</div>
+                                    <div class="skill-tag" data-lvl="Advanced"><i class="fa-solid fa-key text-yellow"></i> JWT Auth</div>
+                                    <div class="skill-tag" data-lvl="Advanced"><i class="fa-solid fa-database text-green"></i> MongoDB</div>
+                                    <div class="skill-tag" data-lvl="Advanced"><i class="fa-solid fa-server text-purple"></i> Express.js</div>
+                                </div>
+                            </div>
+
+                            <!-- Skill Category 3 -->
+                            <div class="skill-category glass-card">
+                                <div class="category-header">
+                                    <i class="fa-solid fa-magnifying-glass-chart text-orange"></i>
+                                    <h3>Data & Analytics</h3>
+                                </div>
+                                <div class="skill-items">
+                                    <div class="skill-tag" data-lvl="Expert"><i class="fa-brands fa-python text-yellow"></i> Python</div>
+                                    <div class="skill-tag" data-lvl="Advanced"><i class="fa-solid fa-table text-teal"></i> Pandas</div>
+                                    <div class="skill-tag" data-lvl="Advanced"><i class="fa-solid fa-calculator text-blue"></i> NumPy</div>
+                                    <div class="skill-tag" data-lvl="Intermediate"><i class="fa-solid fa-brain text-orange"></i> Scikit-learn</div>
+                                    <div class="skill-tag" data-lvl="Advanced"><i class="fa-solid fa-chart-simple text-yellow"></i> Power BI</div>
+                                </div>
+                            </div>
+
+                            <!-- Skill Category 4 -->
+                            <div class="skill-category glass-card">
+                                <div class="category-header">
+                                    <i class="fa-solid fa-screwdriver-wrench text-purple"></i>
+                                    <h3>Tools & Platforms</h3>
+                                </div>
+                                <div class="skill-items">
+                                    <div class="skill-tag" data-lvl="Advanced"><i class="fa-brands fa-git-alt text-orange"></i> Git</div>
+                                    <div class="skill-tag" data-lvl="Advanced"><i class="fa-brands fa-github"></i> GitHub</div>
+                                    <div class="skill-tag" data-lvl="Expert"><i class="fa-solid fa-code text-blue"></i> VS Code</div>
+                                    <div class="skill-tag" data-lvl="Advanced"><i class="fa-solid fa-book-open text-orange"></i> Jupyter</div>
+                                </div>
+                            </div>
+                            
+                        </div>
+
+                        <!-- Skill Level Details display -->
+                        <div class="skill-details-box glass-card hidden" id="skill-inspector">
+                            <span class="detail-label">Tech Inspector:</span>
+                            <strong id="inspector-tech-name">None</strong>
+                            <span class="detail-badge" id="inspector-tech-lvl">N/A</span>
+                            <p id="inspector-tech-desc">Select a technology badge from the grid to query its properties.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Window Template: Projects (Explorer) -->
+            <div id="win-projects" class="app-window glass-window hidden" data-app="projects" style="width: 820px; height: 530px; top: 10%; left: 18%;">
+                <div class="window-header">
+                    <div class="window-controls">
+                        <button class="win-btn close" onclick="closeWindow('projects')" aria-label="Close Window"></button>
+                        <button class="win-btn minimize" onclick="minimizeWindow('projects')" aria-label="Minimize Window"></button>
+                        <button class="win-btn maximize" onclick="maximizeWindow('projects')" aria-label="Maximize Window"></button>
+                    </div>
+                    <div class="window-title-bar">
+                        <i class="fa-solid fa-folder-open"></i> Projects.app - Installed Software Platforms
+                    </div>
+                    <div class="window-spacer"></div>
+                </div>
+                
+                <div class="window-body flex-layout">
+                    <!-- Left Sidebar Filter -->
+                    <aside class="window-sidebar">
+                        <span class="sidebar-title">Categories</span>
+                        <ul class="sidebar-list">
+                            <li class="sidebar-item active" data-filter="all">
+                                <i class="fa-solid fa-border-all"></i> All Software
+                            </li>
+                            <li class="sidebar-item" data-filter="fullstack">
+                                <i class="fa-solid fa-server"></i> Full Stack
+                            </li>
+                            <li class="sidebar-item" data-filter="data">
+                                <i class="fa-solid fa-chart-pie"></i> Data & ML
+                            </li>
+                            <li class="sidebar-item" data-filter="ecommerce">
+                                <i class="fa-solid fa-cart-shopping"></i> E-Commerce
+                            </li>
+                        </ul>
+                        <div class="sidebar-system-info">
+                            <p>Active Platforms: 4</p>
+                            <p>Status: Synchronized</p>
+                        </div>
+                    </aside>
+                    
+                    <!-- Right Projects Grid -->
+                    <div class="window-content scrollable">
+                        <div class="projects-grid-wrapper" id="projects-grid">
+                            
+                            <!-- Project 1 -->
+                            <div class="project-app-card glass-card" data-category="fullstack" onclick="openProjectDetail('dentcare')">
+                                <div class="proj-app-icon dentcare-bg">
+                                    <i class="fa-solid fa-heart-pulse"></i>
+                                </div>
+                                <div class="proj-app-meta">
+                                    <h3>DentCare Management System</h3>
+                                    <p>Full Stack dental healthcare ERP with JWT, RBAC security, and patient database integrations.</p>
+                                    <div class="proj-tags">
+                                        <span>Full Stack</span>
+                                        <span>JWT</span>
+                                        <span>MongoDB</span>
+                                        <span>RBAC</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Project 2 -->
+                            <div class="project-app-card glass-card" data-category="data" onclick="openProjectDetail('usedcars')">
+                                <div class="proj-app-icon cars-bg">
+                                    <i class="fa-solid fa-car-side"></i>
+                                </div>
+                                <div class="proj-app-meta">
+                                    <h3>Used Cars Price Prediction</h3>
+                                    <p>Machine learning regressions mapping and analyzing 10k+ vehicle records for valuation predictions.</p>
+                                    <div class="proj-tags">
+                                        <span>ML Regressions</span>
+                                        <span>Python</span>
+                                        <span>10k+ Records</span>
+                                        <span>Pandas</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 3 -->
+                            <div class="project-app-card glass-card" data-category="data" onclick="openProjectDetail('hrdashboard')">
+                                <div class="proj-app-icon hr-bg">
+                                    <i class="fa-solid fa-chart-column"></i>
+                                </div>
+                                <div class="proj-app-meta">
+                                    <h3>HR Analytics Dashboard</h3>
+                                    <p>Power BI insights into corporate attrition rates, KPI progress, and executive strategic reporting.</p>
+                                    <div class="proj-tags">
+                                        <span>Power BI</span>
+                                        <span>KPIs</span>
+                                        <span>Attrition</span>
+                                        <span>Business BI</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 4 -->
+                            <div class="project-app-card glass-card" data-category="ecommerce" onclick="openProjectDetail('footballstore')">
+                                <div class="proj-app-icon store-bg">
+                                    <i class="fa-solid fa-shirt"></i>
+                                </div>
+                                <div class="proj-app-meta">
+                                    <h3>Football Clothing Store</h3>
+                                    <p>E-commerce clothing platform with responsive interfaces, custom cart management, and layouts.</p>
+                                    <div class="proj-tags">
+                                        <span>E-commerce</span>
+                                        <span>CSS Grid</span>
+                                        <span>Responsive</span>
+                                        <span>Mobile Opt</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+
+                        <!-- Dynamic Project Detail Modal/View within the window -->
+                        <div class="project-detail-view hidden" id="project-detail-view">
+                            <button class="back-to-grid" onclick="closeProjectDetail()"><i class="fa-solid fa-chevron-left"></i> Back to Explorer</button>
+                            <div id="project-detail-content">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Window Template: Career Log (Experience) -->
+            <div id="win-experience" class="app-window glass-window hidden" data-app="experience" style="width: 760px; height: 480px; top: 14%; left: 22%;">
+                <div class="window-header">
+                    <div class="window-controls">
+                        <button class="win-btn close" onclick="closeWindow('experience')" aria-label="Close Window"></button>
+                        <button class="win-btn minimize" onclick="minimizeWindow('experience')" aria-label="Minimize Window"></button>
+                        <button class="win-btn maximize" onclick="maximizeWindow('experience')" aria-label="Maximize Window"></button>
+                    </div>
+                    <div class="window-title-bar">
+                        <i class="fa-solid fa-timeline"></i> Career.log - Professional Timeline
+                    </div>
+                    <div class="window-spacer"></div>
+                </div>
+                
+                <div class="window-body scrollable">
+                    <div class="experience-timeline">
+                        <div class="timeline-header">
+                            <h2 class="text-gradient">Career Evolution Timeline</h2>
+                            <p>Tracking milestones in coding, data science execution, and modern web application builds.</p>
+                        </div>
+                        
+                        <div class="timeline-nodes">
+                            
+                            <!-- Node 1 -->
+                            <div class="timeline-node">
+                                <div class="node-marker active-marker"></div>
+                                <div class="node-content glass-card">
+                                    <span class="node-date">2024 – PRESENT</span>
+                                    <h3 class="node-title">Junior Full Stack Developer</h3>
+                                    <h4 class="node-sub">Web Apps & Data Integration Projects</h4>
+                                    <p class="node-desc">
+                                        Designing and developing interactive React & Next.js projects, creating REST API architectures, developing robust backends with JWT authentication, and linking database frameworks. Leading analysis procedures on user datasets to optimize backend layouts.
+                                    </p>
+                                    <div class="node-highlights">
+                                        <span><i class="fa-solid fa-check text-blue"></i> React Development</span>
+                                        <span><i class="fa-solid fa-check text-blue"></i> Next.js Applications</span>
+                                        <span><i class="fa-solid fa-check text-blue"></i> REST APIs</span>
+                                        <span><i class="fa-solid fa-check text-blue"></i> Data Analysis Projects</span>
+                                        <span><i class="fa-solid fa-check text-blue"></i> Dashboard Development</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Node 2 -->
+                            <div class="timeline-node">
+                                <div class="node-marker"></div>
+                                <div class="node-content glass-card">
+                                    <span class="node-date">2023 – 2027</span>
+                                    <h3 class="node-title">Computer Science & Data Science Student</h3>
+                                    <h4 class="node-sub">Higher Academic Journey</h4>
+                                    <p class="node-desc">
+                                        Structuring fundamental knowledge in algorithms, database engineering, system design, object-oriented concepts, statistical modeling, machine learning, and advanced programming principles in Python, JavaScript, and SQL.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Node 3 -->
+                            <div class="timeline-node">
+                                <div class="node-marker"></div>
+                                <div class="node-content glass-card">
+                                    <span class="node-date">2023</span>
+                                    <h3 class="node-title">System Entry & Open Source</h3>
+                                    <h4 class="node-sub">Early Web Development</h4>
+                                    <p class="node-desc">
+                                        Starting the web development journey with core HTML5, CSS3, ES6 JavaScript, and responsive design systems. Developing various client projects and building foundational command line scripting knowledge.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Window Template: GitHub Command Center -->
+            <div id="win-github" class="app-window glass-window hidden" data-app="github" style="width: 780px; height: 520px; top: 11%; left: 21%;">
+                <div class="window-header">
+                    <div class="window-controls">
+                        <button class="win-btn close" onclick="closeWindow('github')" aria-label="Close Window"></button>
+                        <button class="win-btn minimize" onclick="minimizeWindow('github')" aria-label="Minimize Window"></button>
+                        <button class="win-btn maximize" onclick="maximizeWindow('github')" aria-label="Maximize Window"></button>
+                    </div>
+                    <div class="window-title-bar">
+                        <i class="fa-brands fa-github"></i> GitHub.cmd - Command Center console
+                    </div>
+                    <div class="window-spacer"></div>
+                </div>
+                
+                <div class="window-body terminal-layout scrollable">
+                    <div class="git-header-info">
+                        <div class="git-avatar-wrapper">
+                            <img src="Mo.jpg" alt="Mohamed Magdy GitHub Avatar" class="git-avatar" id="git-avatar-img">
+                            <i class="fa-brands fa-github git-badge"></i>
+                        </div>
+                        <div class="git-meta-info">
+                            <h2>Mohamed Magdy</h2>
+                            <p class="git-username"><i class="fa-solid fa-terminal text-green"></i> username: MohamedMagdy8</p>
+                            <p class="git-bio">Full Stack Developer | Comp Science & Data Analytics Student</p>
+                        </div>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <!-- Stats Grid -->
+                    <div class="git-data-grid">
+                        <div class="git-card glass-card">
+                            <h3><i class="fa-solid fa-code-fork text-blue"></i> Repo Registry</h3>
+                            <p class="git-big-num" id="git-repos-big">18</p>
+                            <span class="git-subtitle">Public repositories</span>
+                        </div>
+                        
+                        <div class="git-card glass-card">
+                            <h3><i class="fa-solid fa-star text-yellow"></i> Stars Received</h3>
+                            <p class="git-big-num" id="git-stars-big">24</p>
+                            <span class="git-subtitle">Across active repos</span>
+                        </div>
+                        
+                        <div class="git-card glass-card">
+                            <h3><i class="fa-solid fa-fire text-orange"></i> Contribution Flow</h3>
+                            <p class="git-big-num">300+</p>
+                            <span class="git-subtitle">Total Contributions (Year)</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Repository List -->
+                    <div class="git-repos-section">
+                        <h3><i class="fa-solid fa-star-of-life text-purple"></i> Featured Repositories</h3>
+                        <div class="git-repos-list" id="git-repos-list">
+                            <!-- Populated dynamically by JavaScript -->
+                            <div class="git-repo-loader">Loading repository metadata from GitHub API...</div>
+                        </div>
+                    </div>
+
+                    <!-- Git Contribution Graph Visual -->
+                    <div class="git-contribution-graph-section glass-card">
+                        <h3><i class="fa-solid fa-calendar-days text-blue"></i> Contribution Ledger (Last 12 Months)</h3>
+                        <div class="contribution-graph-scroll">
+                            <div class="git-grid-container" id="git-main-graph">
+                                <!-- Dynamically generated GitHub Grid squares -->
+                            </div>
+                        </div>
+                        <div class="graph-legend">
+                            <span>Less</span>
+                            <span class="legend-box lvl-0"></span>
+                            <span class="legend-box lvl-1"></span>
+                            <span class="legend-box lvl-2"></span>
+                            <span class="legend-box lvl-3"></span>
+                            <span class="legend-box lvl-4"></span>
+                            <span>More</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Window Template: Why Mohamed (Why_Me.info) -->
+            <div id="win-why" class="app-window glass-window hidden" data-app="why" style="width: 750px; height: 490px; top: 13%; left: 23%;">
+                <div class="window-header">
+                    <div class="window-controls">
+                        <button class="win-btn close" onclick="closeWindow('why')" aria-label="Close Window"></button>
+                        <button class="win-btn minimize" onclick="minimizeWindow('why')" aria-label="Minimize Window"></button>
+                        <button class="win-btn maximize" onclick="maximizeWindow('why')" aria-label="Maximize Window"></button>
+                    </div>
+                    <div class="window-title-bar">
+                        <i class="fa-solid fa-brain"></i> Why_Me.info - System Analysis Card
+                    </div>
+                    <div class="window-spacer"></div>
+                </div>
+                
+                <div class="window-body scrollable">
+                    <div class="why-header">
+                        <h2 class="text-gradient">Why Partner With Mohamed Magdy?</h2>
+                        <p>An evaluation of operational metrics, work values, and development skills.</p>
+                    </div>
+                    
+                    <div class="why-grid">
+                        
+                        <!-- Card 1 -->
+                        <div class="why-card glass-card">
+                            <div class="why-icon-box"><i class="fa-solid fa-bolt text-yellow"></i></div>
+                            <h3>Fast Learner</h3>
+                            <p>Proven ability to quickly pick up new languages, frameworks, and tools. Able to transition from concept to production-ready implementation quickly.</p>
+                        </div>
+                        
+                        <!-- Card 2 -->
+                        <div class="why-card glass-card">
+                            <div class="why-icon-box"><i class="fa-solid fa-puzzle-piece text-blue"></i></div>
+                            <h3>Problem Solver</h3>
+                            <p>Enjoys resolving logic errors, debugging API performance blockages, structuring database schemas, and solving technical hurdles with clean solutions.</p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="why-card glass-card">
+                            <div class="why-icon-box"><i class="fa-solid fa-layer-group text-green"></i></div>
+                            <h3>Full Stack Development</h3>
+                            <p>Competent in both client-side components (React, HTML5, CSS3, Tailwind) and server-side configurations (Node.js, Express, databases, REST endpoints).</p>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="why-card glass-card">
+                            <div class="why-icon-box"><i class="fa-solid fa-magnifying-glass-chart text-orange"></i></div>
+                            <h3>Data Analysis</h3>
+                            <p>Skilled in interpreting massive datasets, using python structures (Pandas, NumPy), ML, and crafting clear visualizations in Power BI.</p>
+                        </div>
+
+                        <!-- Card 5 -->
+                        <div class="why-card glass-card">
+                            <div class="why-icon-box"><i class="fa-solid fa-people-group text-purple"></i></div>
+                            <h3>Team Collaboration</h3>
+                            <p>Excellent communicator who values group sync, code reviews, collaborative git workflows, and shared sprint milestones to achieve target outcomes.</p>
+                        </div>
+
+                        <!-- Card 6 -->
+                        <div class="why-card glass-card">
+                            <div class="why-icon-box"><i class="fa-solid fa-arrows-spin text-teal"></i></div>
+                            <h3>Continuous Improvement</h3>
+                            <p>Driven to review codebase patterns, optimize runtime calls, update dependencies safely, and read technical articles to stay ahead in web design.</p>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Window Template: Contact Terminal (Connect.term) -->
+            <div id="win-contact" class="app-window glass-window hidden" data-app="contact" style="width: 740px; height: 480px; top: 16%; left: 25%;">
+                <div class="window-header">
+                    <div class="window-controls">
+                        <button class="win-btn close" onclick="closeWindow('contact')" aria-label="Close Window"></button>
+                        <button class="win-btn minimize" onclick="minimizeWindow('contact')" aria-label="Minimize Window"></button>
+                        <button class="win-btn maximize" onclick="maximizeWindow('contact')" aria-label="Maximize Window"></button>
+                    </div>
+                    <div class="window-title-bar">
+                        <i class="fa-solid fa-envelope-open-text"></i> Connect.term - Secure Communication Channel
+                    </div>
+                    <div class="window-spacer"></div>
+                </div>
+                
+                <div class="window-body terminal-layout flex-layout">
+                    <!-- Left Communication Info -->
+                    <div class="contact-terminal-meta">
+                        <div class="terminal-header-txt">
+                            <span class="pulse-marker green-pulse"></span>
+                            <span>SECURE LINE OPEN</span>
+                        </div>
+                        <p class="term-log">Enter your parameters to send a secure package to Mohamed Magdy's personal inbox, or use the quick access links below.</p>
+                        
+                        <div class="terminal-connections">
+                            <a href="mailto:mohamedmagdy882005@gmail.com" class="connection-link" title="Send direct Email">
+                                <i class="fa-solid fa-envelope text-orange"></i>
+                                <span>mohamedmagdy882005@gmail.com</span>
+                            </a>
+                            <a href="tel:+201015697669" class="connection-link" title="Call Mobile">
+                                <i class="fa-solid fa-phone text-green"></i>
+                                <span>+20 101 569 7669</span>
+                            </a>
+                            <a href="https://linkedin.com/in/mohamed-magdy-882005" target="_blank" rel="noopener noreferrer" class="connection-link" title="LinkedIn Profile">
+                                <i class="fa-brands fa-linkedin text-blue"></i>
+                                <span>linkedin.com/in/mohamed-magdy-882005</span>
+                            </a>
+                            <a href="https://github.com/MohamedMagdy8" target="_blank" rel="noopener noreferrer" class="connection-link" title="GitHub Account">
+                                <i class="fa-brands fa-github text-white"></i>
+                                <span>github.com/MohamedMagdy8</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Form Console -->
+                    <form class="contact-terminal-form" id="contact-form" action="https://formspree.io/f/mpwqvzwv" method="POST" target="_blank">
+                        <div class="form-row">
+                            <span class="input-prompt">guest@mego-os:~$ name --set=</span>
+                            <input type="text" name="name" required class="terminal-input" placeholder="Your Name" aria-label="Your Name">
+                        </div>
+                        <div class="form-row">
+                            <span class="input-prompt">guest@mego-os:~$ email --set=</span>
+                            <input type="email" name="_replyto" required class="terminal-input" placeholder="your.email@domain.com" aria-label="Your Email Address">
+                        </div>
+                        <div class="form-row flex-column">
+                            <span class="input-prompt">guest@mego-os:~$ message --write</span>
+                            <textarea name="message" required class="terminal-textarea" placeholder="Type transmission payload here..." aria-label="Your Message"></textarea>
+                        </div>
+                        <button type="submit" class="terminal-submit-btn">
+                            <i class="fa-solid fa-paper-plane"></i> TRANSMIT PACKETS
+                        </button>
+                        <div id="contact-status" class="form-status-txt"></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Special Terminal App Window (Simulated shell CLI) -->
+            <div id="win-terminal" class="app-window glass-window hidden" data-app="terminal" style="width: 720px; height: 460px; top: 18%; left: 22%;">
+                <div class="window-header">
+                    <div class="window-controls">
+                        <button class="win-btn close" onclick="closeWindow('terminal')" aria-label="Close Window"></button>
+                        <button class="win-btn minimize" onclick="minimizeWindow('terminal')" aria-label="Minimize Window"></button>
+                        <button class="win-btn maximize" onclick="maximizeWindow('terminal')" aria-label="Maximize Window"></button>
+                    </div>
+                    <div class="window-title-bar">
+                        <i class="fa-solid fa-terminal"></i> Terminal - bin/bash
+                    </div>
+                    <div class="window-spacer"></div>
+                </div>
+                <div class="window-body terminal-layout scrollable" id="cli-window-body">
+                    <div class="cli-output" id="cli-output">
+                        <div class="cli-line text-green">MEGO OS Bash Terminal [Version 1.1.0-LTS]</div>
+                        <div class="cli-line">Type <span class="text-blue">help</span> for a list of available system commands.</div>
+                        <div class="cli-line">&nbsp;</div>
+                    </div>
+                    <div class="cli-input-container">
+                        <span class="cli-prompt">mego@mego-os:~$</span>
+                        <input type="text" id="cli-input" class="cli-input-field" autocomplete="off" autofocus aria-label="Terminal Command Input">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Desktop Dock Navigation Menu (Apple-inspired bottom dock) -->
+        <nav id="dock-container" class="dock-container" aria-label="Operating System Applications Dock">
+            <div class="dock-wrapper glass-dock">
+                
+                <button class="dock-item" onclick="openWindow('about')" title="System Profile" aria-label="Launch Profile Application">
+                    <div class="dock-icon about-color">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <span class="dock-label">Profile</span>
+                </button>
+                
+                <button class="dock-item" onclick="openWindow('skills')" title="Skills Ecosystem" aria-label="Launch Skills Application">
+                    <div class="dock-icon skills-color">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+                    <span class="dock-label">Ecosystem</span>
+                </button>
+                
+                <button class="dock-item" onclick="openWindow('projects')" title="Projects" aria-label="Launch Projects Application">
+                    <div class="dock-icon projects-color">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <span class="dock-label">Projects</span>
+                </button>
+                
+                <button class="dock-item" onclick="openWindow('experience')" title="Career Log" aria-label="Launch Career Application">
+                    <div class="dock-icon timeline-color">
+                        <i class="fa-solid fa-timeline"></i>
+                    </div>
+                    <span class="dock-label">Career</span>
+                </button>
+                
+                <button class="dock-item" onclick="openWindow('github')" title="GitHub Stats" aria-label="Launch GitHub Application">
+                    <div class="dock-icon github-color">
+                        <i class="fa-brands fa-github"></i>
+                    </div>
+                    <span class="dock-label">GitHub</span>
+                </button>
+
+                <button class="dock-item" onclick="openWindow('why')" title="Why Me" aria-label="Launch Why Choose Mohamed Application">
+                    <div class="dock-icon why-color">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <span class="dock-label">Why Me</span>
+                </button>
+
+                <button class="dock-item" onclick="openWindow('contact')" title="Contact" aria-label="Launch Connection Application">
+                    <div class="dock-icon contact-color">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </div>
+                    <span class="dock-label">Connect</span>
+                </button>
+
+                <div class="dock-divider"></div>
+
+                <button class="dock-item" onclick="openWindow('terminal')" title="System Terminal" aria-label="Launch Terminal Application">
+                    <div class="dock-icon terminal-color">
+                        <i class="fa-solid fa-terminal"></i>
+                    </div>
+                    <span class="dock-label">Terminal</span>
+                </button>
+
+                <button class="dock-item" id="dock-ctrl-k" title="Command Palette" aria-label="Open Command Palette">
+                    <div class="dock-icon search-color">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <span class="dock-label">Search</span>
+                </button>
+                
+            </div>
+        </nav>
+
+        <!-- Command Palette Overlay -->
+        <div id="cmd-palette-overlay" class="cmd-palette-overlay hidden">
+            <div class="cmd-palette-modal glass-card">
+                <div class="cmd-palette-search-row">
+                    <i class="fa-solid fa-magnifying-glass search-palette-icon"></i>
+                    <input type="text" id="cmd-palette-input" placeholder="Type a command or app name... (e.g. 'about', 'skills', 'light')" autocomplete="off" aria-label="Command Palette Search Input">
+                    <kbd class="palette-kbd">ESC</kbd>
+                </div>
+                <div class="cmd-palette-results" id="cmd-palette-results">
+                    <!-- Dynamic suggestions filled by JS -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Application Audio Effects (Subtle and Premium click & hover feedbacks) -->
+    <audio id="audio-click" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" preload="auto"></audio>
+    <audio id="audio-boot" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-84.wav" preload="auto"></audio>
+    <audio id="audio-error" src="https://assets.mixkit.co/active_storage/sfx/2572/2572-84.wav" preload="auto"></audio>
+    <audio id="audio-window" src="https://assets.mixkit.co/active_storage/sfx/2573/2573-84.wav" preload="auto"></audio>
+
+    <!-- Core App JS -->
+    <script src="app.js"></script>
+</body>
+</html>
